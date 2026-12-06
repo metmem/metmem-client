@@ -55,13 +55,21 @@ class WorkspaceConfigStore:
         self.data_dir = self.metmem_dir / "data"
         self.logger = logger or get_logger(__name__)
 
-    def load(self) -> MetmemConfig:
+    def load(
+        self,
+        *,
+        logger: logging.Logger | logging.LoggerAdapter | None = None,
+    ) -> MetmemConfig:
         """Load and validate config, creating the default workspace files if needed."""
         self._ensure_directories()
         if not self.config_path.exists():
             config = MetmemConfig()
             self.save(config)
-            self.logger.info("Created default workspace config at %s", self.config_path)
+            active_logger = logger or self.logger
+            active_logger.info(
+                "Created default workspace config at %s",
+                self.config_path,
+            )
             return config
 
         return MetmemConfig.model_validate_json(

@@ -114,15 +114,22 @@ Client verbosity is per instance: warnings are enabled by default, while
 `verbose=1` also enables info logs.
 
 ```python
-from metmem import MetmemClient
+from metmem import MetmemClient, shutdown_logging
 
 quiet_client = MetmemClient()
 verbose_client = MetmemClient(verbose=1)
+
+shutdown_logging()
 ```
 
-For other project modules, use `get_logger(__name__)`. Call
-`configure_logging(level)` once if you need to set the package log level
-directly.
+Client logs are written asynchronously to `.metmem/metmem.log` in the workspace.
+Call `shutdown_logging()` when the application exits to drain queued messages;
+it is also called automatically at process exit.
+
+For workspace-specific logs in other components, use the client logger or pass
+it into the component; those records use the same asynchronous workspace file.
+`get_logger(__name__)` is for module-level logs, which can be configured
+separately with `configure_logging(level)`.
 
 ## License
 
