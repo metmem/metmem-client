@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 _LOGGER_NAME = "metmem"
-_LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
+_LOG_FORMAT = "%(levelname)s: %(message)s"
 _LOG_DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 _WORKSPACE_SINKS: dict[Path, "_WorkspaceSink"] = {}
 _SINKS_LOCK = threading.RLock()
@@ -43,7 +43,7 @@ class _ClientLoggerAdapter(logging.LoggerAdapter):
         msg: Any,
         kwargs: dict[str, Any],
     ) -> tuple[str, dict[str, Any]]:
-        return f"[client={self.extra['client_id']}] {msg}", kwargs
+        return f"[client:{self.extra['client_id']}] {msg}", kwargs
 
 
 def get_logger(name: str | None = None) -> logging.Logger:

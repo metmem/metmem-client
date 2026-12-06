@@ -1,5 +1,7 @@
-.PHONY: dev build clean cli lint
+.PHONY: dev build clean cli lint test
 .SILENT:
+
+PYTEST_BASETEMP ?= .pytest-tmp
 
 dev:
 	uv sync --all-packages --all-extras
@@ -20,4 +22,4 @@ lint:
 	uv run ruff format .
 
 test:
-	uv run pytest
+	uv run pytest --basetemp="$(PYTEST_BASETEMP)"
