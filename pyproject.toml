@@ -6,7 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-
 authors = [
     { name = "Pratham A Kadekar" }
 ]
@@ -15,9 +14,28 @@ dependencies = [
     "pydantic>=2.0,<3.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/metmem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=metmem --cov-report=term-missing"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

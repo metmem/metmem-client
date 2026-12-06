@@ -1,4 +1,4 @@
-.PHONY: dev build clean cli
+.PHONY: dev build clean cli lint
 .SILENT:
 
 dev:
@@ -14,3 +14,10 @@ clean:
 
 cli:
 	cd cli && go run main.go
+
+lint:
+	uv run ruff check . --fix
+	uv run ruff format .
+
+test:
+	uv run pytest

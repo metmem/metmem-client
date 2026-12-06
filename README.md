@@ -75,12 +75,12 @@ still being developed.
 
 ## Makefile targets
 
-| Target | Description |
-| --- | --- |
-| `make dev` | Sync Python dependencies and install the project for development. |
-| `make build` | Build the Python distributions and Go CLI into `dist/`. |
-| `make cli` | Run the Go CLI from its module directory. |
-| `make clean` | Remove the `dist/` build directory. |
+| Target       | Description                                                       |
+| ------------ | ----------------------------------------------------------------- |
+| `make dev`   | Sync Python dependencies and install the project for development. |
+| `make build` | Build the Python distributions and Go CLI into `dist/`.           |
+| `make cli`   | Run the Go CLI from its module directory.                         |
+| `make clean` | Remove the `dist/` build directory.                               |
 
 ## Project layout
 
@@ -96,11 +96,33 @@ still being developed.
 
 ## Configuration and data
 
-The planned workspace data directory is `.seno/`, with `config.json` for
-workspace settings and a `data/` directory for project data. The configuration
-schema and workspace integration are not yet a stable user-facing API.
+The workspace data directory is `.metmem/`, with `config.json` for workspace
+settings and a `data/` directory for project data. Creating `MetmemClient()`
+loads the config from the current working directory. If `.metmem/` or its config
+file is missing, the client creates them with the default schema version and
+empty settings. Pass `workspace_root` to use a different workspace, or pass
+settings explicitly to avoid loading the workspace config.
+
+The configuration schema and workspace integration are not yet a stable
+user-facing API.
 Authentication information is not stored in `config.json`; a future
 authentication feature should use a secure credential store.
+
+## Logging
+
+Client verbosity is per instance: warnings are enabled by default, while
+`verbose=1` also enables info logs.
+
+```python
+from metmem import MetmemClient
+
+quiet_client = MetmemClient()
+verbose_client = MetmemClient(verbose=1)
+```
+
+For other project modules, use `get_logger(__name__)`. Call
+`configure_logging(level)` once if you need to set the package log level
+directly.
 
 ## License
 

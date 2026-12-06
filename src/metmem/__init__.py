@@ -1,5 +1,12 @@
 """Tools for recording metrics during a training workflow."""
 
-from .config import SenoSettingSchema
+from .client import MetmemClient
+from .config import MetmemSettingSchema
+from .logger import configure_logging, get_logger
 
-__all__ = ["SenoSettingSchema"]
+__all__ = [
+    "MetmemClient",
+    "MetmemSettingSchema",
+    "configure_logging",
+    "get_logger",
+]
